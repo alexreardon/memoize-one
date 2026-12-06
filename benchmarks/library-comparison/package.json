@@ -13,7 +13,7 @@
     "memoize": "^11.0.0",
     "memoize-one": "file:../..",
     "memoizee": "^0.4.17",
-    "micro-memoize": "^5.2.2",
-    "tinybench": "^6.2.3"
+    "micro-memoize": "^5.2.3",
+    "tinybench": "^6.2.5"
   }
 }
