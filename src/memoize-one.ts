@@ -27,7 +27,7 @@ export type MemoizedFn<TFunc extends (this: any, ...args: any[]) => any> = {
 
 // internal type
 type Cache<TFunc extends (this: any, ...args: any[]) => any> = {
-  lastThis: ThisParameterType<TFunc>;
+  receiver: ThisParameterType<TFunc>;
   lastArgs: Parameters<TFunc>;
   lastResult: ReturnType<TFunc>;
 };
@@ -81,8 +81,9 @@ export function memoizeOne<TFunc extends (this: any, ...newArgs: any[]) => any>(
     this: ThisParameterType<TFunc>,
     ...newArgs: Parameters<TFunc>
   ): ReturnType<TFunc> {
-    if (cache && Object.is(cache.lastThis, this) && isEqual(newArgs, cache.lastArgs)) {
-      return cache.lastResult;
+    const previous = cache;
+    if (previous && Object.is(previous.receiver, this) && isEqual(newArgs, previous.lastArgs)) {
+      return previous.lastResult;
     }
 
     // Throwing during an assignment aborts the assignment: https://codepen.io/alexreardon/pen/RYKoaz
@@ -92,7 +93,7 @@ export function memoizeOne<TFunc extends (this: any, ...newArgs: any[]) => any>(
     cache = {
       lastResult,
       lastArgs: newArgs,
-      lastThis: this,
+      receiver: this,
     };
 
     return lastResult;

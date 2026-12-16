@@ -595,6 +595,36 @@ describe('custom equality function', () => {
     expect(equalityStub).toHaveBeenCalledWith([1, 4], [1, 2]);
   });
 
+  it('should return the compared result when the equality function clears the cache', () => {
+    const isEqual = vi.fn(areInputsEqual);
+    const memoized = memoizeOne(add, isEqual);
+    expect(memoized(1, 2)).toBe(3);
+
+    isEqual.mockImplementationOnce(() => {
+      memoized.clear();
+      return true;
+    });
+    expect(memoized(1, 2)).toBe(3);
+    expect(add).toHaveBeenCalledTimes(1);
+
+    expect(memoized(1, 2)).toBe(3);
+    expect(add).toHaveBeenCalledTimes(2);
+  });
+
+  it('should return the compared result when a nested call replaces the cache', () => {
+    const isEqual = vi.fn(areInputsEqual);
+    const memoized = memoizeOne(add, isEqual);
+    expect(memoized(1, 2)).toBe(3);
+
+    isEqual.mockImplementationOnce(() => {
+      expect(memoized(10, 20)).toBe(30);
+      return true;
+    });
+    expect(memoized(1, 2)).toBe(3);
+    expect(memoized(10, 20)).toBe(30);
+    expect(add).toHaveBeenCalledTimes(2);
+  });
+
   it('should have a nice isDeepEqual consumption story', () => {
     type Person = {
       age: number;
