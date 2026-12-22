@@ -103,7 +103,7 @@ What this looks like in practice:
 import { memoizeOne } from 'memoize-one';
 
 // add all numbers provided to the function
-const add = (...args = []) =>
+const add = (...args) =>
   args.reduce((current, value) => {
     return current + value;
   }, 0);
@@ -439,7 +439,7 @@ const third = memoizedAdd(1, 2);
 If your result function `throw`s then the memoized function will also throw. The throw will not break the memoized functions existing argument cache. It means the memoized function will pretend like it was never called with arguments that made it `throw`.
 
 ```js
-const canThrow = (name: string) => {
+const canThrow = (name) => {
   console.log('called');
   if (name === 'throw') {
     throw new Error(name);
@@ -457,6 +457,9 @@ const value2 = memoized('Alex');
 
 console.log(value1 === value2);
 // console.log => true
+
+let firstError;
+let secondError;
 
 try {
   memoized('throw');
