@@ -1,3 +1,5 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 # memoize-one
 
 A memoization library that only caches the result of the most recent arguments.
